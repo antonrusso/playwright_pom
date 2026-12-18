@@ -1,13 +1,26 @@
 # Playwright Page Object Model
 
-A practice project for learning Playwright and the Page Object Model (POM).
-Tests and page classes use TypeScript. Chromium is the enabled browser.
+A practice project for learning Playwright and the Page Object Model (POM). Tests are written in TypeScript. Page classes keep page actions and locators separate from tests.
+
+Tests cover login on [The Internet](https://the-internet.herokuapp.com).
+
+## Tools
+
+- **Playwright Test** — runs tests, controls browsers, and checks results.
+- **TypeScript** — used for tests and page classes.
+- **Node.js and npm** — run the tools and install dependencies.
+- **Chromium** — the enabled test browser.
 
 ## Structure
 
 ```text
 pages/
   BasePage.ts          Shared navigation and action helpers
+  LoginPage.ts         Login actions and failure checks
+  SecurePage.ts        Login success check and logout action
+  ManagePage.ts        Creates page objects when first used
+tests/
+  login.spec.ts        Valid and invalid login tests
 .env.example          Environment variable template
 playwright.config.ts  Browser, base URL, retries, and report settings
 tsconfig.json         TypeScript settings
@@ -15,15 +28,21 @@ package.json          Project dependencies
 package-lock.json     Locked dependency versions
 ```
 
-## Setup
+Page classes extend `BasePage`. Tests access them through `ManagePage`.
+
+## Setup and run
 
 Requires Node.js 20.12 or later and internet access.
+
+Tests run in Chromium without a visible browser window by default.
 
 1. Install dependencies:
 
    ```sh
    npm ci
    ```
+
+   `npm ci` removes the existing `node_modules` folder and installs the exact dependency versions from `package-lock.json`.
 
 2. Install Chromium:
 
@@ -37,22 +56,25 @@ Requires Node.js 20.12 or later and internet access.
    cp .env.example .env
    ```
 
-The configuration loads `.env` locally. Existing environment variables take precedence.
-CI does not load `.env`. Set required variables in the CI secret settings.
-Keep `.env` private. `.env.example` contains no credentials and can be committed.
+4. Set `E2E_USERNAME` and `E2E_PASSWORD` in `.env`.
 
-## Test configuration
+   Use the public demo credentials shown on [the login page](https://the-internet.herokuapp.com/login).
+   The configuration loads `.env` locally. Existing environment variables take precedence.
+   In CI, set these variables in the CI secret settings. CI does not load `.env`.
+   Keep `.env` private. It is excluded from Git. `.env.example` contains no credentials and can be committed.
 
-The base URL is `https://the-internet.herokuapp.com`.
-Test files belong in `tests/`. Feature branches add the test suites.
-Tests run without a visible browser window by default.
+5. Run tests:
 
-Run available tests with `npx playwright test`.
-Open the HTML report with `npx playwright show-report`.
+   ```sh
+   npx playwright test
+   ```
+
+6. Open the HTML report:
+
+   ```sh
+   npx playwright show-report
+   ```
+
 Reports are saved in `playwright-report/`. Test artifacts are saved in `test-results/`.
-Keep reports, traces, and saved authentication state private.
-
-## Page objects
-
-Page classes extend `BasePage`. It provides shared navigation, click, fill,
-and visibility helpers. It accepts locator objects and string selectors.
+Login tests disable traces, screenshots, and videos to reduce credential exposure.
+Keep reports, traces, and saved authentication state private. Existing artifacts can still contain cookies and local file paths.
