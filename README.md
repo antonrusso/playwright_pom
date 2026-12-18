@@ -2,7 +2,7 @@
 
 A practice project for learning Playwright and the Page Object Model (POM). Tests are written in TypeScript. Page classes keep page actions and locators separate from tests.
 
-Tests cover login on [The Internet](https://the-internet.herokuapp.com).
+Tests cover login and checkboxes on [The Internet](https://the-internet.herokuapp.com).
 
 ## Tools
 
@@ -18,9 +18,11 @@ pages/
   BasePage.ts          Shared navigation and action helpers
   LoginPage.ts         Login actions and failure checks
   SecurePage.ts        Login success check and logout action
+  CheckboxesPage.ts    Checkbox actions and state checks
   ManagePage.ts        Creates page objects when first used
 tests/
   login.spec.ts        Valid and invalid login tests
+  checkboxes.spec.ts   Checkbox tests
 .env.example          Environment variable template
 playwright.config.ts  Browser, base URL, retries, and report settings
 tsconfig.json         TypeScript settings
