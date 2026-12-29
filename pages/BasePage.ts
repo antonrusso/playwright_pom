@@ -1,3 +1,5 @@
+// BasePage stores Playwright `Page` instance. Class is protected, so only extending classes can access it.
+
 import { Page, Locator, expect } from "@playwright/test";
 
 export abstract class BasePage {
@@ -24,6 +26,15 @@ export abstract class BasePage {
 
     protected async basePageExpectVisible(selector: string | Locator) {
         await expect(this.toLocator(selector)).toBeVisible();
+    }
+
+    /* ───────────── Added in lesson/01-fixtures ────────────── */
+    /** Quick helper for tests:
+     * If you need a quick selector in a .spec test file
+     * This will keep `page` protected but lets grab elements without adding a dedicated method for every page.
+     */
+    public locator(selector: string | Locator): Locator {
+        return this.toLocator(selector);
     }
 
     /* ----Utility---- */

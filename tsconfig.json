@@ -9,5 +9,5 @@
         "skipLibCheck": true,
         "forceConsistentCasingInFileNames": true
     },
-    "include": ["pages/**/*.ts", "tests/**/*.ts", "playwright.config.ts"]
+    "include": ["fixtures/**/*.ts", "pages/**/*.ts", "tests/**/*.ts", "playwright.config.ts"]
 }
