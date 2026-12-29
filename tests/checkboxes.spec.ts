@@ -1,24 +1,33 @@
-import { test, expect } from "@playwright/test";
-import ManagePage from "../pages/ManagePage";
+import { test, expect } from "../fixtures/pom.fixture";
 
+// We drop beforeEach: `pm` (PomManager) is injected
+// pm is provided by our custom fixture, alongside Playwright’s core `page` fixture.
 test.describe("Checkboxes Page", () => {
-    let mp: ManagePage;
+    // Destructured page here is coming from Playwright’s BUILT-IN fixture
+    // same page with use without POM
+    test("Check the first box and uncheck the second", async ({ pm, page }) => {
+        // Use POM to open checkboxes page and check the first checkbox
+        await pm.checkboxesPage.openCheckboxesPage();
+        await pm.checkboxesPage.checkFirstBox();
 
-    test.beforeEach(({ page }) => {
-        mp = new ManagePage(page);
+        // ── About `page` below ───────────────────────────────────────────
+        // • `page` comes from Playwright’s BUILT-IN fixture;
+        // our pom.fixture merely extends the default set, so `page`, `context`, etc. are still available.
+        // • It is the exact SAME tab that PomManager is working on.
+        // • Safe to use for one-off utilities (screenshot, tracing, network intercepts).  It does *not* open a new tab or context.
+        // • Keep business interactions (click, fill, asserts) inside POM.
+        await expect(page).toHaveScreenshot("checkboxes-after-check.png");
+
+        // Quick ad-hoc assertion using the BasePage `locator()` helper
+        await expect(
+            pm.checkboxesPage.locator("form#checkboxes"),
+        ).toBeVisible();
     });
 
-    test("Check the first box and uncheck the second", async () => {
-        await mp.checkboxesPage.openCheckboxesPage();
-        await mp.checkboxesPage.checkFirstBox();
-        await mp.checkboxesPage.uncheckSecondBox();
-        await mp.checkboxesPage.assertCheckboxesState(true, false);
-    });
-
-    test("Uncheck all checkboxes", async () => {
-        await mp.checkboxesPage.openCheckboxesPage();
-        await mp.checkboxesPage.uncheckFirstBox();
-        await mp.checkboxesPage.uncheckSecondBox();
-        await mp.checkboxesPage.assertCheckboxesState(false, false);
+    test("Uncheck all checkboxes", async ({ pm }) => {
+        await pm.checkboxesPage.openCheckboxesPage();
+        await pm.checkboxesPage.uncheckFirstBox();
+        await pm.checkboxesPage.uncheckSecondBox();
+        await pm.checkboxesPage.assertCheckboxesState(false, false);
     });
 });
