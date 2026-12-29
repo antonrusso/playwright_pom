@@ -1,36 +1,27 @@
-import { test } from "@playwright/test";
-import ManagePage from "../pages/ManagePage";
+import { test, expect } from "../fixtures/pom.fixture";
 
-// Login traces can contain credentials and session cookies.
-test.use({ trace: "off", screenshot: "off", video: "off" });
+// We are using the Playwright fixture to access the page object manager (PomManager)
+// This allows us to write cleaner and more maintainable tests by encapsulating page interactions within page objects.
+// There is no need for beforeEach for pm. Instead, we directly use the `pm` fixture in each test to access the necessary page objects.
+// The `validUser` fixture provides a valid user object for authentication tests.
 
 test.describe("Login flow", () => {
-    let mp: ManagePage;
-
-    // Before each test, create a new ManagePage (and thus new objects)
-    test.beforeEach(({ page }) => {
-        mp = new ManagePage(page);
-    });
-
-    test("Login with valid credentials", async () => {
-        const username = process.env.E2E_USERNAME;
-        const password = process.env.E2E_PASSWORD;
-        if (!username || !password) {
-            throw new Error(
-                "Set E2E_USERNAME and E2E_PASSWORD in .env or your CI secret settings.",
-            );
-        }
-
-        await mp.loginPage.openLoginPage();
+    test("Login with valid credentials", async ({ pm, validUser }) => {
+        await pm.loginPage.openLoginPage();
         // Enter valid credentials and submit
-        await mp.loginPage.userLogin(username, password);
+        await pm.loginPage.userLogin(validUser.username, validUser.password);
         // Assert successful login on secure page
-        await mp.securePage.assertSuccess();
+        await pm.securePage.assertSuccess();
     });
 
-    test("Login with invalid credentials", async () => {
-        await mp.loginPage.openLoginPage();
-        await mp.loginPage.userLogin("invld", "invld");
-        await mp.loginPage.assertFailedLogin();
+    test("Login with invalid credentials", async ({ pm }) => {
+        await pm.loginPage.openLoginPage();
+        await pm.loginPage.userLogin("invld", "invld");
+        await pm.loginPage.assertFailedLogin();
+
+        // Using the expect assertion directly from the fixture.
+        // This is a quick way to check visibility of an element without needing to create a dedicated getter in specific page object.
+        // We added a `locator` method in BasePage to allow quick access to elements.
+        await expect(pm.loginPage.locator("#flash")).toBeVisible();
     });
 });
