@@ -61,8 +61,8 @@ Tests run in Chromium without a visible browser window by default.
 4. Set `E2E_USERNAME` and `E2E_PASSWORD` in `.env`.
 
    Use the public demo credentials shown on [the login page](https://the-internet.herokuapp.com/login).
-   The configuration loads `.env` locally. Existing environment variables take precedence.
-   In CI, set these variables in the CI secret settings. CI does not load `.env`.
+   Keep `BASE_URL=https://the-internet.herokuapp.com`, or set it to the site you want to test.
+   The configuration loads `.env` when the file exists. Existing environment variables take precedence.
    Keep `.env` private. It is excluded from Git. `.env.example` contains no credentials and can be committed.
 
 5. Run tests:

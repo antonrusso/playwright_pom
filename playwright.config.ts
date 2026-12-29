@@ -1,12 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-import { existsSync } from "node:fs";
-import { resolve } from "node:path";
-import { loadEnvFile } from "node:process";
-
-const envPath = resolve(__dirname, ".env");
-if (!process.env.CI && existsSync(envPath)) {
-    loadEnvFile(envPath);
-}
+import "dotenv/config";
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -26,7 +19,7 @@ export default defineConfig({
     /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
     use: {
         /* Base URL to use in actions like `await page.goto('')`. */
-        baseURL: "https://the-internet.herokuapp.com",
+        baseURL: process.env.BASE_URL,
 
         /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
         trace: "on-first-retry",
