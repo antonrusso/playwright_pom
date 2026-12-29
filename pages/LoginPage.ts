@@ -15,6 +15,7 @@ export class LoginPage extends BasePage {
         await this.basePageClick("xpath=//button[contains(., 'Login')]"); // XPath selector
     }
 
+    // Assert failed login message
     async assertFailedLogin() {
         await this.basePageExpectVisible(this.page.locator("#flash")); // playwright selector
         await expect(this.page.locator("#flash")).toContainText(
