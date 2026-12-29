@@ -23,8 +23,8 @@ jobs:
 
     # Environment variables (secrets are masked as *** in logs)
     env:
-      TEST_USER: ${{ secrets.TEST_USER }}
-      TEST_PASS: ${{ secrets.TEST_PASS }}
+      E2E_USERNAME: ${{ secrets.TEST_USER }}
+      E2E_PASSWORD: ${{ secrets.TEST_PASS }}
       BASE_URL:  ${{ secrets.BASE_URL }}
 
     steps:
